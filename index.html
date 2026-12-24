@@ -115,6 +115,8 @@ nav{animation:fade .9s .1s both}
 input,select{font:16px Assistant,sans-serif;min-height:48px;padding:10px 14px;border:1px solid #b9cfee;border-radius:3px;background:#fff;color:#0b2547;width:100%}
 input[aria-invalid=true]{border-color:#d33}
 .when{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.when select{grid-column:1/-1}
+.tm{display:grid;gap:4px}.tm span{font-size:14px;font-weight:600;color:#4a6283}
 .card .btn{width:100%;margin-top:22px;background:var(--blue);color:#fff;font-size:20px;min-height:56px}
 .ok{display:none;margin-top:16px;padding:16px;border-radius:3px;background:#eaf3ff;border:1px solid #cfe0f6}
 .ok.on{display:block}
@@ -233,7 +235,8 @@ footer a{color:#fff}
             <select id="day" data-k="day" aria-label="יום">
               <option>יום ראשון</option><option>יום שני</option><option>יום שלישי</option><option>יום רביעי</option><option>יום חמישי</option><option>יום שישי</option><option>מוצאי שבת</option><option>כל יום</option>
             </select>
-            <input type="time" id="hour" data-k="hour" aria-label="שעה" value="20:30">
+            <div class="tm"><span>משעה</span><input type="time" id="hour" data-k="hour" aria-label="משעה" value="20:30"></div>
+            <div class="tm"><span>עד שעה</span><input type="time" id="hourto" data-k="hourto" aria-label="עד שעה" value="21:15"></div>
           </div>
         </div>
         <div class="field wide"><label for="count"><i>12</i>כמות משתתפים</label><input type="number" id="count" data-k="count" min="1" inputmode="numeric" placeholder="בערך, למשל 15" required></div>
@@ -304,7 +307,7 @@ footer a{color:#fff}
   const nb=document.getElementById('notes-btn'),nbox=document.getElementById('notes-box');
   nb.addEventListener('click',()=>{const open=nbox.hidden;nbox.hidden=!open;nb.setAttribute('aria-expanded',open);nb.textContent=open?'✕ סגירת ההערות':'✎ הוספת הערות';if(open)document.getElementById('notes').focus()});
   const lv=(l,k)=>l.querySelector('[data-k="'+k+'"]').value.trim();
-  const lchecks={topic:v=>!!v,place:v=>!!v,paddress:v=>!!v,spot:v=>!!v,count:v=>+v>=1};
+  const lchecks={hour:v=>!!v,hourto:v=>!!v,topic:v=>!!v,place:v=>!!v,paddress:v=>!!v,spot:v=>!!v,count:v=>+v>=1};
   const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
   const raw=id=>document.getElementById(id).value.trim();
   const digits=s=>s.replace(/\D/g,'');
@@ -324,7 +327,7 @@ footer a{color:#fff}
     for(const l of lessons())for(const [k,fn] of Object.entries(lchecks)){const el=l.querySelector('[data-k="'+k+'"]'),wrong=!fn(el.value.trim());el.setAttribute('aria-invalid',wrong);if(wrong&&!bad)bad=el}
     if(bad){ok.innerHTML='';ok.textContent=msgs[bad.dataset.k||bad.id]||'נא להשלים את כל השדות (טלפון ומייל תקינים).';ok.classList.add('on');bad.focus();return}
     const rows=[['שם פרטי',raw('name')],['שם משפחה',raw('maggid')],['תעודת זהות',digits(raw('ssn'))],['טלפון',raw('phone')],['מייל',raw('email')],['כתובת המגיד',raw('maddress')],
-      ...lessons().flatMap((l,i)=>[['— שיעור '+(i+1)+' —',''],['נושא',lv(l,'topic')],['שם בית הכנסת',lv(l,'place')],['כתובת בית הכנסת',lv(l,'paddress')],['מקום בבית הכנסת',lv(l,'spot')],['זמן',lv(l,'day')+', '+lv(l,'hour')],['כמות משתתפים',lv(l,'count')]]),
+      ...lessons().flatMap((l,i)=>[['— שיעור '+(i+1)+' —',''],['נושא',lv(l,'topic')],['שם בית הכנסת',lv(l,'place')],['כתובת בית הכנסת',lv(l,'paddress')],['מקום בבית הכנסת',lv(l,'spot')],['זמן',lv(l,'day')+', משעה '+lv(l,'hour')+' עד '+lv(l,'hourto')],['כמות משתתפים',lv(l,'count')]]),
       ['— חשבון בנק —',''],['שם בעל החשבון',raw('holder')],['בנק',raw('bank')],['סניף',raw('branch')],['מספר חשבון',raw('account-number')],...(raw('notes')?[['— הערות —',''],['הערות',raw('notes')]]:[])];
     const text=rows.map(([k,v])=>v===''?'\n'+k:k+': '+v).join('\n');
     const nL=lessons().length,subj="תורה מציון — בקשת תמיכה לשיעור: "+lv(lessons()[0],'topic')+(nL==2?' ועוד שיעור אחד':nL>2?' ועוד '+(nL-1)+' שיעורים':''),body='בקשת תמיכה למוסר שיעור\n\n'+text;
