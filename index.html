@@ -240,7 +240,7 @@ footer h3{color:#fff;margin:0}
 <script>
 {
   // כתובת המייל של העמותה נלקחת מתחתית הדף (id="org-mail") — לשינוי, מחליפים אותה שם בלבד
-  const om=document.getElementById('org-mail'),TO=om.textContent.trim();om.href='mailto:'+TO;
+  const om=document.getElementById('org-mail'),TO=om.textContent.trim();om.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(TO);om.target='_blank';om.rel='noopener';
 
   const f=document.getElementById('f'),ok=document.getElementById('ok');
   const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -262,9 +262,12 @@ footer h3{color:#fff;margin:0}
     if(bad){ok.innerHTML='';ok.textContent=msgs[bad.id]||'נא להשלים את כל השדות (טלפון ומייל תקינים).';ok.classList.add('on');bad.focus();return}
     const rows=[['שם',raw('name')],['מגיד השיעור',raw('maggid')],['תעודת זהות',digits(raw('ssn'))],['טלפון',raw('phone')],['מייל',raw('email')],['כתובת המגיד',raw('maddress')],['נושא',raw('topic')],['מיקום',raw('place')],['זמן',raw('day')+', '+raw('hour')],['כמות משתתפים',raw('count')],['שם בעל החשבון',raw('holder')],['בנק',raw('bank')],['סניף',raw('branch')],['מספר חשבון',raw('account-number')]];
     const text=rows.map(([k,v])=>k+': '+v).join('\n');
-    const href='mailto:'+TO+'?subject='+encodeURIComponent("תורה מציון — בקשת תמיכה לשיעור: "+raw("topic"))+'&body='+encodeURIComponent('בקשת תמיכה למוסר שיעור\n\n'+text);
+    const subj="תורה מציון — בקשת תמיכה לשיעור: "+raw("topic"),body='בקשת תמיכה למוסר שיעור\n\n'+text;
+    const href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(TO)+'&su='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+    const mhref='mailto:'+TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
     ok.innerHTML=`<b>כמעט סיימנו — נשאר לשלוח את המייל.</b><dl>${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
-      <a class="btn" id="mail" href="${esc(href)}" style="margin-top:14px">פתיחת המייל לשליחה</a>
+      <a class="btn" id="mail" href="${esc(href)}" target="_blank" rel="noopener" style="margin-top:14px">שליחה דרך Gmail</a>
+      <p style="margin:8px 0 0;font-size:14px;text-align:center"><a href="${esc(mhref)}" style="color:#1f5fbf">או פתיחה בתוכנת מייל אחרת</a></p>
       <button class="btn" type="button" id="copy" style="margin-top:10px;background:#eaf3ff;color:#0d3b7a;box-shadow:inset 0 0 0 2px #1f5fbf">העתקת הפרטים</button>
       <p style="margin:10px 0 0;font-size:14px">אם המייל לא נפתח, העתיקו את הפרטים ושלחו אותם לכתובת <b dir="ltr">${esc(TO)}</b></p>`;
     ok.classList.add('on');
