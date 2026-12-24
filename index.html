@@ -126,13 +126,6 @@ input[aria-invalid=true]{border-color:#d33}
 .lesson-head .rm{border:0;background:none;color:#b3261e;font:600 15px Assistant,sans-serif;cursor:pointer}
 .field .lbl{font-weight:700;display:flex;align-items:center;gap:8px}
 .field .lbl i{display:grid;place-items:center;width:26px;height:26px;border-radius:2px;background:var(--blue);color:#fff;font:700 14px Assistant,sans-serif;font-style:normal;flex:none}
-.dur{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.field .dur label{display:block;cursor:pointer;position:relative}
-.dur input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;pointer-events:none}
-.dur span{display:flex;align-items:center;justify-content:center;min-height:48px;border:2px solid #cfe0f6;border-radius:8px;background:#fff;font-weight:700;color:var(--deep)}
-.dur input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
-.dur input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
-.hint{color:#4a6283;font-size:14px}
 .add-lesson{display:block;width:100%;min-height:50px;margin:0 0 20px;border:2px dashed var(--blue);border-radius:10px;background:#fff;color:var(--blue);font:700 18px Assistant,sans-serif;cursor:pointer}
 .add-lesson:hover{background:#eaf3ff}
 .ok dt.sec{grid-column:1/-1;color:var(--deep);font-weight:800;margin-top:8px}
@@ -243,29 +236,22 @@ footer a{color:#fff}
             <input type="time" id="hour" data-k="hour" aria-label="שעה" value="20:30">
           </div>
         </div>
-        <div class="field wide"><span class="lbl"><i>12</i>משך השיעור</span>
-          <div class="dur" role="radiogroup" aria-label="משך השיעור">
-            <label><input type="radio" name="dur" value="45" checked><span>45 דקות</span></label>
-            <label><input type="radio" name="dur" value="90"><span>90 דקות</span></label>
-          </div>
-          <small class="hint">שיעור רגיל — 45 דקות. לשיעור כפול של 90 דקות, בחרו "90 דקות".</small>
-        </div>
-        <div class="field wide"><label for="count"><i>13</i>כמות משתתפים</label><input type="number" id="count" data-k="count" min="1" inputmode="numeric" placeholder="בערך, למשל 15" required></div>
+        <div class="field wide"><label for="count"><i>12</i>כמות משתתפים</label><input type="number" id="count" data-k="count" min="1" inputmode="numeric" placeholder="בערך, למשל 15" required></div>
       </div>
         </div>
       </div>
       <button type="button" class="add-lesson" id="add-lesson">+ הוספת עוד שיעור</button>
       <h3>חשבון בנק להעברה</h3>
       <div class="fields">
-        <div class="field wide"><label for="holder"><i>14</i>שם בעל החשבון</label><input type="text" id="holder" autocomplete="off" required></div>
-        <div class="field wide"><label for="bank"><i>15</i>בנק</label>
+        <div class="field wide"><label for="holder"><i>13</i>שם בעל החשבון</label><input type="text" id="holder" autocomplete="off" required></div>
+        <div class="field wide"><label for="bank"><i>14</i>בנק</label>
           <select id="bank">
             <option value="">בחירת בנק</option>
             <option>הפועלים (12)</option><option>לאומי (10)</option><option>מזרחי טפחות (20)</option><option>דיסקונט (11)</option><option>הבינלאומי (31)</option><option>מרכנתיל (17)</option><option>ירושלים (54)</option><option>יהב (04)</option><option>מסד (46)</option><option>הדואר (09)</option><option>וואן זירו (18)</option><option>אחר</option>
           </select>
         </div>
-        <div class="field"><label for="branch"><i>16</i>מספר סניף</label><input type="text" id="branch" inputmode="numeric" maxlength="4" autocomplete="off" required></div>
-        <div class="field"><label for="account-number"><i>17</i>מספר חשבון</label><input type="text" id="account-number" inputmode="numeric" maxlength="12" autocomplete="off" required></div>
+        <div class="field"><label for="branch"><i>15</i>מספר סניף</label><input type="text" id="branch" inputmode="numeric" maxlength="4" autocomplete="off" required></div>
+        <div class="field"><label for="account-number"><i>16</i>מספר חשבון</label><input type="text" id="account-number" inputmode="numeric" maxlength="12" autocomplete="off" required></div>
       </div>
       <button type="button" class="notes-btn" id="notes-btn" aria-expanded="false">✎ הוספת הערות</button>
       <div class="field notes-box" id="notes-box" hidden><label for="notes">הערות</label><textarea id="notes" rows="4" placeholder="כל דבר נוסף שחשוב שנדע"></textarea></div>
@@ -312,7 +298,6 @@ footer a{color:#fff}
   document.getElementById('add-lesson').addEventListener('click',()=>{
     seq++;const l=tpl.cloneNode(true);
     l.querySelectorAll('[id]').forEach(el=>{const lab=l.querySelector('label[for="'+el.id+'"]');el.id=el.id+'-'+seq;if(lab)lab.htmlFor=el.id});
-    l.querySelectorAll('input[name="dur"]').forEach(r=>r.name='dur-'+seq);
     LB.appendChild(l);renumber();l.scrollIntoView({behavior:'smooth',block:'start'});l.querySelector('[data-k="topic"]').focus({preventScroll:true});
   });
   LB.addEventListener('click',e=>{if(e.target.classList.contains('rm')){e.target.closest('.lesson').remove();renumber()}});
@@ -339,7 +324,7 @@ footer a{color:#fff}
     for(const l of lessons())for(const [k,fn] of Object.entries(lchecks)){const el=l.querySelector('[data-k="'+k+'"]'),wrong=!fn(el.value.trim());el.setAttribute('aria-invalid',wrong);if(wrong&&!bad)bad=el}
     if(bad){ok.innerHTML='';ok.textContent=msgs[bad.dataset.k||bad.id]||'נא להשלים את כל השדות (טלפון ומייל תקינים).';ok.classList.add('on');bad.focus();return}
     const rows=[['שם פרטי',raw('name')],['שם משפחה',raw('maggid')],['תעודת זהות',digits(raw('ssn'))],['טלפון',raw('phone')],['מייל',raw('email')],['כתובת המגיד',raw('maddress')],
-      ...lessons().flatMap((l,i)=>[['— שיעור '+(i+1)+' —',''],['נושא',lv(l,'topic')],['שם בית הכנסת',lv(l,'place')],['כתובת בית הכנסת',lv(l,'paddress')],['מקום בבית הכנסת',lv(l,'spot')],['זמן',lv(l,'day')+', '+lv(l,'hour')],['משך השיעור',l.querySelector('input[type=radio]:checked').value+' דקות'],['כמות משתתפים',lv(l,'count')]]),
+      ...lessons().flatMap((l,i)=>[['— שיעור '+(i+1)+' —',''],['נושא',lv(l,'topic')],['שם בית הכנסת',lv(l,'place')],['כתובת בית הכנסת',lv(l,'paddress')],['מקום בבית הכנסת',lv(l,'spot')],['זמן',lv(l,'day')+', '+lv(l,'hour')],['כמות משתתפים',lv(l,'count')]]),
       ['— חשבון בנק —',''],['שם בעל החשבון',raw('holder')],['בנק',raw('bank')],['סניף',raw('branch')],['מספר חשבון',raw('account-number')],...(raw('notes')?[['— הערות —',''],['הערות',raw('notes')]]:[])];
     const text=rows.map(([k,v])=>v===''?'\n'+k:k+': '+v).join('\n');
     const nL=lessons().length,subj="תורה מציון — בקשת תמיכה לשיעור: "+lv(lessons()[0],'topic')+(nL==2?' ועוד שיעור אחד':nL>2?' ועוד '+(nL-1)+' שיעורים':''),body='בקשת תמיכה למוסר שיעור\n\n'+text;
