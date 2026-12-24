@@ -116,6 +116,7 @@ input,select{font:16px Assistant,sans-serif;min-height:48px;padding:10px 14px;bo
 input[aria-invalid=true]{border-color:#d33}
 .when{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .when select{grid-column:1/-1}
+@media(min-width:521px){.when{grid-template-columns:1.3fr 1fr 1fr;align-items:end}.when select{grid-column:auto}}
 .tm{display:grid;gap:4px}.tm span{font-size:14px;font-weight:600;color:#4a6283}
 .card .btn{width:100%;margin-top:22px;background:var(--blue);color:#fff;font-size:20px;min-height:56px}
 .ok{display:none;margin-top:16px;padding:16px;border-radius:3px;background:#eaf3ff;border:1px solid #cfe0f6}
@@ -134,7 +135,7 @@ input[aria-invalid=true]{border-color:#d33}
 .ok dt.sec+dd{display:none}
 .notes-btn{display:inline-flex;align-items:center;gap:6px;margin:20px 0 14px;padding:8px 16px;border:2px solid #cfe0f6;border-radius:8px;background:#fff;color:var(--deep);font:700 16px Assistant,sans-serif;cursor:pointer}
 .notes-btn:hover{background:#eaf3ff}
-.notes-box{margin:0 0 16px}
+.notes-box{margin:0 0 16px}.notes-box[hidden]{display:none}
 .notes-box textarea{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid #b9cfee;border-radius:3px;font:17px Assistant,sans-serif;resize:vertical}
 .priv{font-size:14px;color:#4a6283;margin:12px 0 0}
 
@@ -218,8 +219,8 @@ footer a{color:#fff}
         <div class="field"><label for="maggid"><i>2</i>שם משפחה</label><input type="text" id="maggid" autocomplete="family-name" required></div>
         <div class="field"><label for="ssn"><i>3</i>תעודת זהות</label><input type="text" id="ssn" inputmode="numeric" maxlength="9" autocomplete="off" required></div>
         <div class="field"><label for="phone"><i>4</i>טלפון</label><input type="tel" id="phone" autocomplete="tel" inputmode="tel" required></div>
-        <div class="field wide"><label for="email"><i>5</i>מייל</label><input type="email" id="email" autocomplete="email" list="mail-domains" dir="ltr" required><datalist id="mail-domains"></datalist></div>
-        <div class="field wide"><label for="maddress"><i>6</i>כתובת המגיד</label><input type="text" id="maddress" autocomplete="street-address" placeholder="רחוב, מספר ועיר" required></div>
+        <div class="field"><label for="email"><i>5</i>מייל</label><input type="email" id="email" autocomplete="email" list="mail-domains" dir="ltr" required><datalist id="mail-domains"></datalist></div>
+        <div class="field"><label for="maddress"><i>6</i>כתובת המגיד</label><input type="text" id="maddress" autocomplete="street-address" placeholder="רחוב, מספר ועיר" required></div>
       </div>
       <h3>פרטי השיעור</h3>
       <div id="lessons">
@@ -227,10 +228,11 @@ footer a{color:#fff}
           <div class="lesson-head"><b>שיעור <span class="ln">1</span></b><button type="button" class="rm" hidden>הסרת השיעור ✕</button></div>
           <div class="fields">
         <div class="field wide"><label for="topic"><i>7</i>נושא השיעור</label><input type="text" id="topic" data-k="topic" placeholder="למשל: גמרא מסכת ברכות, הלכות שבת, פרשת השבוע" required></div>
-        <div class="field wide"><label for="place"><i>8</i>שם בית הכנסת</label><input type="text" id="place" data-k="place" placeholder="למשל: בית הכנסת אוהל משה" required></div>
-        <div class="field wide"><label for="paddress"><i>9</i>כתובת בית הכנסת</label><input type="text" id="paddress" data-k="paddress" placeholder="רחוב, מספר ועיר" required></div>
-        <div class="field wide"><label for="spot"><i>10</i>מקום השיעור בבית הכנסת</label><input type="text" id="spot" data-k="spot" placeholder="לדוגמה: היכל ראשי, עזרת נשים, בית המדרש" required></div>
-        <div class="field wide"><label for="day"><i>11</i>זמן</label>
+        <div class="field"><label for="place"><i>8</i>שם בית הכנסת</label><input type="text" id="place" data-k="place" placeholder="למשל: בית הכנסת אוהל משה" required></div>
+        <div class="field"><label for="paddress"><i>9</i>כתובת בית הכנסת</label><input type="text" id="paddress" data-k="paddress" placeholder="רחוב, מספר ועיר" required></div>
+        <div class="field"><label for="spot"><i>10</i>מקום השיעור בבית הכנסת</label><input type="text" id="spot" data-k="spot" placeholder="לדוגמה: היכל ראשי, עזרת נשים, בית המדרש" required></div>
+        <div class="field"><label for="count"><i>11</i>כמות משתתפים</label><input type="number" id="count" data-k="count" min="1" inputmode="numeric" placeholder="בערך, למשל 15" required></div>
+        <div class="field wide"><label for="day"><i>12</i>זמן</label>
           <div class="when">
             <select id="day" data-k="day" aria-label="יום">
               <option>יום ראשון</option><option>יום שני</option><option>יום שלישי</option><option>יום רביעי</option><option>יום חמישי</option><option>יום שישי</option><option>מוצאי שבת</option><option>כל יום</option>
@@ -239,15 +241,14 @@ footer a{color:#fff}
             <div class="tm"><span>עד שעה</span><input type="time" id="hourto" data-k="hourto" aria-label="עד שעה" value="21:15"></div>
           </div>
         </div>
-        <div class="field wide"><label for="count"><i>12</i>כמות משתתפים</label><input type="number" id="count" data-k="count" min="1" inputmode="numeric" placeholder="בערך, למשל 15" required></div>
       </div>
         </div>
       </div>
       <button type="button" class="add-lesson" id="add-lesson">+ הוספת עוד שיעור</button>
       <h3>חשבון בנק להעברה</h3>
       <div class="fields">
-        <div class="field wide"><label for="holder"><i>13</i>שם בעל החשבון</label><input type="text" id="holder" autocomplete="off" required></div>
-        <div class="field wide"><label for="bank"><i>14</i>בנק</label>
+        <div class="field"><label for="holder"><i>13</i>שם בעל החשבון</label><input type="text" id="holder" autocomplete="off" required></div>
+        <div class="field"><label for="bank"><i>14</i>בנק</label>
           <select id="bank">
             <option value="">בחירת בנק</option>
             <option>הפועלים (12)</option><option>לאומי (10)</option><option>מזרחי טפחות (20)</option><option>דיסקונט (11)</option><option>הבינלאומי (31)</option><option>מרכנתיל (17)</option><option>ירושלים (54)</option><option>יהב (04)</option><option>מסד (46)</option><option>הדואר (09)</option><option>וואן זירו (18)</option><option>אחר</option>
