@@ -185,7 +185,7 @@ footer h3{color:#fff;margin:0}
         <div class="field"><label for="maggid"><i>2</i>מגיד השיעור</label><input type="text" id="maggid" placeholder="הרב…" required></div>
         <div class="field"><label for="ssn"><i>3</i>תעודת זהות</label><input type="text" id="ssn" inputmode="numeric" maxlength="9" autocomplete="off" required></div>
         <div class="field"><label for="phone"><i>4</i>טלפון</label><input type="tel" id="phone" autocomplete="tel" inputmode="tel" required></div>
-        <div class="field wide"><label for="email"><i>5</i>מייל</label><input type="email" id="email" autocomplete="email" required></div>
+        <div class="field wide"><label for="email"><i>5</i>מייל</label><input type="email" id="email" autocomplete="email" list="mail-domains" dir="ltr" required><datalist id="mail-domains"></datalist></div>
         <div class="field wide"><label for="maddress"><i>6</i>כתובת המגיד</label><input type="text" id="maddress" autocomplete="street-address" placeholder="רחוב, מספר ועיר" required></div>
       </div>
       <h3>פרטי השיעור</h3>
@@ -242,6 +242,13 @@ footer h3{color:#fff;margin:0}
   // כתובת המייל של העמותה נלקחת מתחתית הדף (id="org-mail") — לשינוי, מחליפים אותה שם בלבד
   const om=document.getElementById('org-mail'),TO=om.textContent.trim();om.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(TO);om.target='_blank';om.rel='noopener';
 
+  // השלמה אוטומטית של סיומת המייל אחרי @
+  {const em=document.getElementById('email'),dl=document.getElementById('mail-domains');
+   const doms=['gmail.com','walla.co.il','yahoo.com','hotmail.com','outlook.com','012.net.il','netvision.net.il','bezeqint.net'];
+   em.addEventListener('input',()=>{const v=em.value,i=v.indexOf('@');
+     if(i<1){dl.innerHTML='';return}
+     const user=v.slice(0,i),typed=v.slice(i+1).toLowerCase();
+     dl.innerHTML=doms.filter(d=>d.startsWith(typed)&&d!==typed).map(d=>'<option value="'+user.replace(/"/g,'')+'@'+d+'">').join('')})}
   const f=document.getElementById('f'),ok=document.getElementById('ok');
   const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
   const raw=id=>document.getElementById(id).value.trim();
