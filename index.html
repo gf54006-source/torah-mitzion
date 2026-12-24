@@ -130,6 +130,21 @@ footer h3{color:#fff;margin:0}
 footer a{color:#fff}
 .blank{display:inline-block;min-width:110px;border-bottom:1px dashed #7d9cc4}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* מחשב: הכל מרוכז באמצע, ברוחב מוגבל */
+@media(min-width:761px){
+  .wrap{max-width:980px}
+  .hero::after{background:linear-gradient(rgba(13,59,122,.62),rgba(13,59,122,.62)),linear-gradient(to top,rgba(13,59,122,.7) 0%,rgba(13,59,122,0) 40%)}
+  .hero .txt{max-width:680px;margin-inline:auto;text-align:center}
+  .hero .txt p{margin-inline:auto}
+  .hero h1::after{margin-inline:auto;transform-origin:center}
+  .how .head{margin-inline:auto;text-align:center}
+  .how .head p{margin-inline:auto}
+  .steps{max-width:980px;margin-inline:auto}
+  .step{text-align:center}
+  .step i{right:calc(50% - 32px)}
+  footer .wrap{justify-content:center;gap:12px 48px;text-align:center}
+}
 </style>
 </head>
 <body>
@@ -184,8 +199,8 @@ footer a{color:#fff}
     <form class="card" id="f" novalidate>
       <h3>פרטי מגיד השיעור</h3>
       <div class="fields">
-        <div class="field"><label for="name"><i>1</i>שם</label><input type="text" id="name" autocomplete="name" required></div>
-        <div class="field"><label for="maggid"><i>2</i>מגיד השיעור</label><input type="text" id="maggid" placeholder="הרב…" required></div>
+        <div class="field"><label for="name"><i>1</i>שם פרטי</label><input type="text" id="name" autocomplete="given-name" required></div>
+        <div class="field"><label for="maggid"><i>2</i>שם משפחה</label><input type="text" id="maggid" autocomplete="family-name" required></div>
         <div class="field"><label for="ssn"><i>3</i>תעודת זהות</label><input type="text" id="ssn" inputmode="numeric" maxlength="9" autocomplete="off" required></div>
         <div class="field"><label for="phone"><i>4</i>טלפון</label><input type="tel" id="phone" autocomplete="tel" inputmode="tel" required></div>
         <div class="field wide"><label for="email"><i>5</i>מייל</label><input type="email" id="email" autocomplete="email" list="mail-domains" dir="ltr" required><datalist id="mail-domains"></datalist></div>
@@ -194,8 +209,10 @@ footer a{color:#fff}
       <h3>פרטי השיעור</h3>
       <div class="fields">
         <div class="field wide"><label for="topic"><i>7</i>נושא השיעור</label><input type="text" id="topic" placeholder="למשל: גמרא מסכת ברכות, הלכות שבת, פרשת השבוע" required></div>
-        <div class="field wide"><label for="place"><i>8</i>מיקום</label><input type="text" id="place" placeholder="שם בית הכנסת, רחוב ועיר" required></div>
-        <div class="field wide"><label for="day"><i>9</i>זמן</label>
+        <div class="field wide"><label for="place"><i>8</i>שם בית הכנסת</label><input type="text" id="place" placeholder="למשל: בית הכנסת אוהל משה" required></div>
+        <div class="field wide"><label for="paddress"><i>9</i>כתובת בית הכנסת</label><input type="text" id="paddress" placeholder="רחוב, מספר ועיר" required></div>
+        <div class="field wide"><label for="spot"><i>10</i>מקום השיעור בבית הכנסת</label><input type="text" id="spot" placeholder="לדוגמה: היכל ראשי, עזרת נשים, בית המדרש" required></div>
+        <div class="field wide"><label for="day"><i>11</i>זמן</label>
           <div class="when">
             <select id="day" aria-label="יום">
               <option>יום ראשון</option><option>יום שני</option><option>יום שלישי</option><option>יום רביעי</option><option>יום חמישי</option><option>יום שישי</option><option>מוצאי שבת</option><option>כל יום</option>
@@ -203,19 +220,19 @@ footer a{color:#fff}
             <input type="time" id="hour" aria-label="שעה" value="20:30">
           </div>
         </div>
-        <div class="field wide"><label for="count"><i>10</i>כמות משתתפים</label><input type="number" id="count" min="1" inputmode="numeric" placeholder="בערך, למשל 15" required></div>
+        <div class="field wide"><label for="count"><i>12</i>כמות משתתפים</label><input type="number" id="count" min="1" inputmode="numeric" placeholder="בערך, למשל 15" required></div>
       </div>
       <h3>חשבון בנק להעברה</h3>
       <div class="fields">
-        <div class="field wide"><label for="holder"><i>11</i>שם בעל החשבון</label><input type="text" id="holder" autocomplete="off" required></div>
-        <div class="field wide"><label for="bank"><i>12</i>בנק</label>
+        <div class="field wide"><label for="holder"><i>13</i>שם בעל החשבון</label><input type="text" id="holder" autocomplete="off" required></div>
+        <div class="field wide"><label for="bank"><i>14</i>בנק</label>
           <select id="bank">
             <option value="">בחירת בנק</option>
             <option>הפועלים (12)</option><option>לאומי (10)</option><option>מזרחי טפחות (20)</option><option>דיסקונט (11)</option><option>הבינלאומי (31)</option><option>מרכנתיל (17)</option><option>ירושלים (54)</option><option>יהב (04)</option><option>מסד (46)</option><option>הדואר (09)</option><option>וואן זירו (18)</option><option>אחר</option>
           </select>
         </div>
-        <div class="field"><label for="branch"><i>13</i>מספר סניף</label><input type="text" id="branch" inputmode="numeric" maxlength="4" autocomplete="off" required></div>
-        <div class="field"><label for="account-number"><i>14</i>מספר חשבון</label><input type="text" id="account-number" inputmode="numeric" maxlength="12" autocomplete="off" required></div>
+        <div class="field"><label for="branch"><i>15</i>מספר סניף</label><input type="text" id="branch" inputmode="numeric" maxlength="4" autocomplete="off" required></div>
+        <div class="field"><label for="account-number"><i>16</i>מספר חשבון</label><input type="text" id="account-number" inputmode="numeric" maxlength="12" autocomplete="off" required></div>
       </div>
       <button class="btn" type="submit">שליחת פרטים</button>
       <p class="priv">תעודת הזהות ופרטי החשבון משמשים רק להעברת התמיכה, ונשלחים ישירות למייל העמותה.</p>
@@ -259,7 +276,7 @@ footer a{color:#fff}
   const checks={
     name:v=>!!v, maggid:v=>!!v, ssn:tzOk,
     phone:v=>digits(v).length>=9, email:v=>/.+@.+\..+/.test(v),
-    maddress:v=>!!v, topic:v=>!!v, place:v=>!!v, count:v=>+v>=1, holder:v=>!!v, bank:v=>!!v,
+    maddress:v=>!!v, topic:v=>!!v, place:v=>!!v, paddress:v=>!!v, spot:v=>!!v, count:v=>+v>=1, holder:v=>!!v, bank:v=>!!v,
     branch:v=>/^\d{1,4}$/.test(digits(v))&&digits(v)===v.replace(/\s/g,''), 'account-number':v=>/^\d{4,12}$/.test(v.replace(/[\s-]/g,''))
   };
   const msgs={count:'נא למלא כמות משתתפים.',ssn:'מספר תעודת הזהות אינו תקין.',bank:'נא לבחור בנק.',branch:'מספר סניף — עד 4 ספרות.','account-number':'מספר חשבון — ספרות בלבד.'};
@@ -269,7 +286,7 @@ footer a{color:#fff}
     let bad=null;
     for(const [id,fn] of Object.entries(checks)){const el=document.getElementById(id),wrong=!fn(raw(id));el.setAttribute('aria-invalid',wrong);if(wrong&&!bad)bad=el}
     if(bad){ok.innerHTML='';ok.textContent=msgs[bad.id]||'נא להשלים את כל השדות (טלפון ומייל תקינים).';ok.classList.add('on');bad.focus();return}
-    const rows=[['שם',raw('name')],['מגיד השיעור',raw('maggid')],['תעודת זהות',digits(raw('ssn'))],['טלפון',raw('phone')],['מייל',raw('email')],['כתובת המגיד',raw('maddress')],['נושא',raw('topic')],['מיקום',raw('place')],['זמן',raw('day')+', '+raw('hour')],['כמות משתתפים',raw('count')],['שם בעל החשבון',raw('holder')],['בנק',raw('bank')],['סניף',raw('branch')],['מספר חשבון',raw('account-number')]];
+    const rows=[['שם פרטי',raw('name')],['שם משפחה',raw('maggid')],['תעודת זהות',digits(raw('ssn'))],['טלפון',raw('phone')],['מייל',raw('email')],['כתובת המגיד',raw('maddress')],['נושא',raw('topic')],['שם בית הכנסת',raw('place')],['כתובת בית הכנסת',raw('paddress')],['מקום בבית הכנסת',raw('spot')],['זמן',raw('day')+', '+raw('hour')],['כמות משתתפים',raw('count')],['שם בעל החשבון',raw('holder')],['בנק',raw('bank')],['סניף',raw('branch')],['מספר חשבון',raw('account-number')]];
     const text=rows.map(([k,v])=>k+': '+v).join('\n');
     const subj="תורה מציון — בקשת תמיכה לשיעור: "+raw("topic"),body='בקשת תמיכה למוסר שיעור\n\n'+text;
     const href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(TO)+'&su='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
